@@ -9,6 +9,7 @@
     function defaultData() {
         return {
             muted: false,
+            theme: 'night',
             guideSeen: false,
             completed: {}, // { [levelId]: { stars: 1-3, bestMoves: number } }
             lastLevelIdx: 0
@@ -101,6 +102,12 @@
         save(data);
     }
 
+    function setTheme(theme) {
+        const data = load();
+        data.theme = theme === 'day' ? 'day' : 'night';
+        save(data);
+    }
+
     CP.Storage = {
         load,
         save,
@@ -109,6 +116,7 @@
         recordWin,
         markGuideSeen,
         setMuted,
+        setTheme,
         setLastLevel
     };
 })(typeof window !== 'undefined' ? window : globalThis);

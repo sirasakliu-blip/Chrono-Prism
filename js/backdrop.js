@@ -39,6 +39,7 @@
     let glintAccum = 0;
     let clock = 0;
     let isShadow = false;
+    let isDayTheme = false;
     let currentSector = 1;
     let isPaused = false;
     let rafId = 0;
@@ -323,8 +324,8 @@
             }
         }
 
-        // Additive blending for drifting dust motes & subtle glints (main beam bloom is grounded in SVG!)
-        ctx.globalCompositeOperation = 'lighter';
+        // Use normal alpha blend in Day Mode so soft glints stay visible on light porcelain
+        ctx.globalCompositeOperation = isDayTheme ? 'source-over' : 'lighter';
 
         // 2. Sleek, delicate pearl-white light glints gliding along the laser core
         for (let i = beamGlints.length - 1; i >= 0; i--) {
@@ -482,9 +483,14 @@
         ensureRunning();
     }
 
+    function setTheme(theme) {
+        isDayTheme = theme === 'day';
+    }
+
     CP.Backdrop = {
         setLayer,
         setSector,
+        setTheme,
         setPaused,
         clearBeamPaths,
         setActiveBeamPaths,

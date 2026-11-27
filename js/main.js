@@ -306,6 +306,24 @@
         setDimension(activeLayer === 'top' ? 'bottom' : 'top');
     }
 
+    function applyTheme(theme) {
+        const isDay = theme === 'day';
+        document.body.dataset.theme = isDay ? 'day' : 'night';
+        const sun = document.getElementById('icon-theme-sun');
+        const moon = document.getElementById('icon-theme-moon');
+        if (sun) sun.classList.toggle('hidden', isDay);
+        if (moon) moon.classList.toggle('hidden', !isDay);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDay ? '#eef3fa' : '#060714');
+        if (CP.Backdrop && CP.Backdrop.setTheme) CP.Backdrop.setTheme(isDay ? 'day' : 'night');
+    }
+
+    function toggleTheme() {
+        const next = document.body.dataset.theme === 'day' ? 'night' : 'day';
+        applyTheme(next);
+        CP.Storage.setTheme(next);
+    }
+
     function toggleMute() {
         const nextMuted = !CP.Audio.getMuted();
         CP.Audio.setMuted(nextMuted);
@@ -454,6 +472,7 @@
             syncBackdropPause();
         });
 
+        document.getElementById('btn-theme').addEventListener('click', toggleTheme);
         document.getElementById('btn-mute').addEventListener('click', toggleMute);
         document.getElementById('btn-swap').addEventListener('click', toggleDimension);
         document.getElementById('tab-layer-top').addEventListener('click', () => setDimension('top'));
@@ -503,6 +522,8 @@
                 loadLevel(currentLevelIdx);
             } else if (e.code === 'KeyM') {
                 toggleMute();
+            } else if (e.code === 'KeyT') {
+                toggleTheme();
             } else if (e.code === 'KeyL') {
                 renderLevelSelectModal();
                 document.getElementById('levels-modal').classList.remove('hidden');
@@ -536,6 +557,7 @@
 
     function init() {
         const save = CP.Storage.load();
+        applyTheme(save.theme || 'night');
         CP.Audio.setMuted(save.muted);
         updateMuteButton();
         bindEvents();

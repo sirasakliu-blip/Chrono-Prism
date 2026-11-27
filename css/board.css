@@ -533,3 +533,66 @@
     fill: #ffffff;
     opacity: 0.95;
 }
+
+/* ==========================================================================
+   Day Mode Board Overrides (Crisp Porcelain Tiles & High-Contrast Mirrors)
+   ========================================================================== */
+
+body[data-theme="day"] .cell {
+    box-shadow: -4px 4px 0px rgba(15, 23, 42, 0.14);
+}
+
+body[data-theme="day"] .layer-bottom .cell {
+    background: linear-gradient(145deg, rgba(243, 232, 255, 0.95), rgba(226, 212, 254, 0.92));
+    border-color: rgba(147, 51, 234, 0.28);
+    box-shadow: -4px 4px 0px rgba(88, 28, 135, 0.16);
+}
+
+body[data-theme="day"] .cell-wall {
+    background: #334155 !important;
+    border-color: #1e293b !important;
+    box-shadow: -5px 5px 0px rgba(15, 23, 42, 0.28);
+}
+
+body[data-theme="day"] .cell-wall::before {
+    background: linear-gradient(135deg, #475569, #1e293b);
+    border-color: #64748b;
+}
+
+body[data-theme="day"] .mirror-body {
+    background: linear-gradient(90deg, #0284c7, #0f172a, #0284c7);
+    box-shadow: 0 0 8px rgba(2, 132, 199, 0.5);
+}
+
+body[data-theme="day"] .mirror-body.mirror-portable {
+    background: linear-gradient(90deg, #d97706, #78350f, #d97706);
+    box-shadow: 0 0 8px rgba(217, 119, 6, 0.55);
+}
+
+body[data-theme="day"] .mirror-body.mirror-locked {
+    background: linear-gradient(90deg, #475569, #1e293b, #475569);
+}
+
+body[data-theme="day"] .half-mirror-body {
+    background: repeating-linear-gradient(
+        90deg,
+        #0284c7 0px,
+        #0284c7 8px,
+        rgba(15, 23, 42, 0.12) 8px,
+        rgba(15, 23, 42, 0.12) 13px
+    );
+    border-color: #0284c7;
+}
+
+body[data-theme="day"] .beam-veil {
+    stroke: #0f172a;
+    opacity: 0.08;
+}
+
+body[data-theme="day"] .beam-aura {
+    opacity: 0.32;
+}
+
+body[data-theme="day"] .beam-glow {
+    opacity: 0.72;
+}
