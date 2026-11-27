@@ -186,119 +186,167 @@ body[data-sector="8"], .sector-section[data-sector="8"] {
 }
 
 /* ==========================================================================
-   Day Mode (Luminous Alabaster Observatory) — All 8 Sectors
+   Day Mode (Sunlit Architectural Observatory — Monument Valley Aesthetic)
+   Rich atmospheric sky gradients + crisp ceramic stone tiles + jewel accents
    ========================================================================== */
 
 body[data-theme="day"] {
-    --bg-canvas: #eef3fa;
-    --surface-glass: rgba(255, 255, 255, 0.88);
-    --surface-glass-hover: rgba(255, 255, 255, 0.98);
-    --surface-modal: #ffffff;
-    --surface-recessed: #f1f5f9;
+    --bg-canvas: #d9e4f2;
+    --bg-canvas-mid: #e6eef8;
+    --surface-glass: rgba(255, 255, 255, 0.82);
+    --surface-glass-hover: rgba(255, 255, 255, 0.96);
+    --surface-modal: rgba(250, 252, 255, 0.97);
+    --surface-recessed: rgba(226, 234, 246, 0.62);
 
-    --border-subtle: rgba(15, 23, 42, 0.12);
-    --border-default: rgba(15, 23, 42, 0.2);
-    --border-highlight: rgba(15, 23, 42, 0.38);
-    --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --border-subtle: rgba(30, 41, 59, 0.11);
+    --border-default: rgba(30, 41, 59, 0.18);
+    --border-highlight: rgba(15, 23, 42, 0.34);
+    --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.92);
 
     --text-primary: #1e293b;
     --text-bright: #0f172a;
     --text-secondary: #475569;
-    --text-muted: #94a3b8;
+    --text-muted: #7b8ba3;
+
+    /* Shadow Layer Day Defaults */
+    --tile-shadow-a: rgba(218, 212, 242, 0.94);
+    --tile-shadow-b: rgba(196, 187, 230, 0.94);
+    --tile-shadow-border: rgba(109, 40, 217, 0.3);
+    --tile-shadow-edge: rgba(76, 29, 149, 0.24);
 }
 
-body[data-theme="day"][data-sector="1"] {
-    --sector-bg-top: #e0f2fe;
-    --sector-bg-bottom: #f8fafc;
+/* Sector I: Morning Azure & Alabaster */
+body[data-theme="day"][data-sector="1"],
+body[data-theme="day"] .sector-section[data-sector="1"] {
+    --sector-bg-top: #dcebfb;
+    --sector-bg-mid: #c5ddf5;
+    --sector-bg-bottom: #a9cae8;
     --sector-accent: #0284c7;
-    --sector-accent-2: #0891b2;
-    --sector-accent-soft: rgba(2, 132, 199, 0.12);
-    --sector-accent-border: rgba(2, 132, 199, 0.38);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(224, 242, 254, 0.92);
-    --tile-top-border: rgba(2, 132, 199, 0.26);
+    --sector-accent-2: #0369a1;
+    --sector-accent-soft: rgba(2, 132, 199, 0.14);
+    --sector-accent-border: rgba(2, 132, 199, 0.42);
+    --sector-accent-glow: rgba(2, 132, 199, 0.28);
+    --tile-top-a: #f5faff;
+    --tile-top-b: #ddebf8;
+    --tile-top-border: rgba(3, 105, 161, 0.28);
+    --tile-edge: rgba(12, 74, 110, 0.24);
 }
 
-body[data-theme="day"][data-sector="2"] {
-    --sector-bg-top: #e0e7ff;
-    --sector-bg-bottom: #f8fafc;
-    --sector-accent: #4f46e5;
-    --sector-accent-2: #6366f1;
-    --sector-accent-soft: rgba(79, 70, 229, 0.12);
-    --sector-accent-border: rgba(79, 70, 229, 0.38);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(224, 231, 255, 0.92);
-    --tile-top-border: rgba(79, 70, 229, 0.26);
+/* Sector II: Coastal Periwinkle & Mist */
+body[data-theme="day"][data-sector="2"],
+body[data-theme="day"] .sector-section[data-sector="2"] {
+    --sector-bg-top: #e0e6fb;
+    --sector-bg-mid: #cbd4f4;
+    --sector-bg-bottom: #aebce8;
+    --sector-accent: #4338ca;
+    --sector-accent-2: #4f46e5;
+    --sector-accent-soft: rgba(67, 56, 202, 0.13);
+    --sector-accent-border: rgba(79, 70, 229, 0.42);
+    --sector-accent-glow: rgba(79, 70, 229, 0.28);
+    --tile-top-a: #f6f8ff;
+    --tile-top-b: #e0e6fa;
+    --tile-top-border: rgba(67, 56, 202, 0.28);
+    --tile-edge: rgba(49, 46, 129, 0.24);
 }
 
-body[data-theme="day"][data-sector="3"] {
-    --sector-bg-top: #fce7f3;
-    --sector-bg-bottom: #fff1f2;
-    --sector-accent: #db2777;
-    --sector-accent-2: #e11d48;
-    --sector-accent-soft: rgba(219, 39, 119, 0.12);
-    --sector-accent-border: rgba(219, 39, 119, 0.38);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(252, 231, 243, 0.92);
-    --tile-top-border: rgba(219, 39, 119, 0.25);
+/* Sector III: Sakura Quartz & Dawn Rose */
+body[data-theme="day"][data-sector="3"],
+body[data-theme="day"] .sector-section[data-sector="3"] {
+    --sector-bg-top: #f7e3ec;
+    --sector-bg-mid: #eccbd9;
+    --sector-bg-bottom: #dcaeC1;
+    --sector-accent: #be185d;
+    --sector-accent-2: #db2777;
+    --sector-accent-soft: rgba(190, 24, 93, 0.13);
+    --sector-accent-border: rgba(219, 39, 119, 0.42);
+    --sector-accent-glow: rgba(219, 39, 119, 0.26);
+    --tile-top-a: #fff6fa;
+    --tile-top-b: #f5dfea;
+    --tile-top-border: rgba(190, 24, 93, 0.26);
+    --tile-edge: rgba(131, 24, 67, 0.23);
 }
 
-body[data-theme="day"][data-sector="4"] {
-    --sector-bg-top: #ffedd5;
-    --sector-bg-bottom: #fff7ed;
-    --sector-accent: #ea580c;
-    --sector-accent-2: #f97316;
-    --sector-accent-soft: rgba(234, 88, 12, 0.12);
-    --sector-accent-border: rgba(234, 88, 12, 0.38);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(255, 237, 213, 0.92);
-    --tile-top-border: rgba(234, 88, 12, 0.25);
+/* Sector IV: Warm Terracotta & Apricot Sun */
+body[data-theme="day"][data-sector="4"],
+body[data-theme="day"] .sector-section[data-sector="4"] {
+    --sector-bg-top: #fae8d8;
+    --sector-bg-mid: #f0d3ba;
+    --sector-bg-bottom: #e0b897;
+    --sector-accent: #c2410c;
+    --sector-accent-2: #ea580c;
+    --sector-accent-soft: rgba(194, 65, 12, 0.13);
+    --sector-accent-border: rgba(234, 88, 12, 0.42);
+    --sector-accent-glow: rgba(234, 88, 12, 0.26);
+    --tile-top-a: #fffaf4;
+    --tile-top-b: #f6e4d2;
+    --tile-top-border: rgba(194, 65, 12, 0.27);
+    --tile-edge: rgba(124, 45, 18, 0.24);
 }
 
-body[data-theme="day"][data-sector="5"] {
-    --sector-bg-top: #fef3c7;
-    --sector-bg-bottom: #fffbeb;
-    --sector-accent: #d97706;
-    --sector-accent-2: #f59e0b;
-    --sector-accent-soft: rgba(217, 119, 6, 0.13);
-    --sector-accent-border: rgba(217, 119, 6, 0.4);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(254, 243, 199, 0.92);
-    --tile-top-border: rgba(217, 119, 6, 0.26);
+/* Sector V: Golden Sandstone & Honey Light */
+body[data-theme="day"][data-sector="5"],
+body[data-theme="day"] .sector-section[data-sector="5"] {
+    --sector-bg-top: #f8efd4;
+    --sector-bg-mid: #edddb4;
+    --sector-bg-bottom: #dcc48c;
+    --sector-accent: #b45309;
+    --sector-accent-2: #d97706;
+    --sector-accent-soft: rgba(180, 83, 9, 0.14);
+    --sector-accent-border: rgba(217, 119, 6, 0.44);
+    --sector-accent-glow: rgba(217, 119, 6, 0.28);
+    --tile-top-a: #fffdf5;
+    --tile-top-b: #f4ead0;
+    --tile-top-border: rgba(180, 83, 9, 0.28);
+    --tile-edge: rgba(120, 53, 15, 0.24);
 }
 
-body[data-theme="day"][data-sector="6"] {
-    --sector-bg-top: #f3e8ff;
-    --sector-bg-bottom: #faf5ff;
-    --sector-accent: #9333ea;
-    --sector-accent-2: #a855f7;
-    --sector-accent-soft: rgba(147, 51, 234, 0.12);
-    --sector-accent-border: rgba(147, 51, 234, 0.38);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(243, 232, 255, 0.92);
-    --tile-top-border: rgba(147, 51, 234, 0.26);
+/* Sector VI: Lavender Cloud & Amethyst Mist */
+body[data-theme="day"][data-sector="6"],
+body[data-theme="day"] .sector-section[data-sector="6"] {
+    --sector-bg-top: #ebe3fa;
+    --sector-bg-mid: #d8caf3;
+    --sector-bg-bottom: #beaae6;
+    --sector-accent: #7e22ce;
+    --sector-accent-2: #9333ea;
+    --sector-accent-soft: rgba(126, 34, 206, 0.13);
+    --sector-accent-border: rgba(147, 51, 234, 0.42);
+    --sector-accent-glow: rgba(147, 51, 234, 0.26);
+    --tile-top-a: #faf7ff;
+    --tile-top-b: #e8dff8;
+    --tile-top-border: rgba(126, 34, 206, 0.28);
+    --tile-edge: rgba(88, 28, 135, 0.24);
 }
 
-body[data-theme="day"][data-sector="7"] {
-    --sector-bg-top: #d1fae5;
-    --sector-bg-bottom: #ecfdf5;
-    --sector-accent: #059669;
-    --sector-accent-2: #10b981;
-    --sector-accent-soft: rgba(5, 150, 105, 0.12);
-    --sector-accent-border: rgba(5, 150, 105, 0.38);
-    --tile-top-a: rgba(255, 255, 255, 0.95);
-    --tile-top-b: rgba(209, 250, 229, 0.92);
-    --tile-top-border: rgba(5, 150, 105, 0.26);
+/* Sector VII: Botanical Jade & Morning Dew */
+body[data-theme="day"][data-sector="7"],
+body[data-theme="day"] .sector-section[data-sector="7"] {
+    --sector-bg-top: #d8f2e9;
+    --sector-bg-mid: #bce5d7;
+    --sector-bg-bottom: #98d1be;
+    --sector-accent: #047857;
+    --sector-accent-2: #059669;
+    --sector-accent-soft: rgba(4, 120, 87, 0.14);
+    --sector-accent-border: rgba(5, 150, 105, 0.42);
+    --sector-accent-glow: rgba(5, 150, 105, 0.26);
+    --tile-top-a: #f4fcf9;
+    --tile-top-b: #d7efe6;
+    --tile-top-border: rgba(4, 120, 87, 0.28);
+    --tile-edge: rgba(6, 78, 59, 0.24);
 }
 
-body[data-theme="day"][data-sector="8"] {
-    --sector-bg-top: #e2e8f0;
-    --sector-bg-bottom: #f8fafc;
-    --sector-accent: #334155;
+/* Sector VIII: Celestial Pearl & Silver Sky */
+body[data-theme="day"][data-sector="8"],
+body[data-theme="day"] .sector-section[data-sector="8"] {
+    --sector-bg-top: #e4ebf5;
+    --sector-bg-mid: #cfd9e8;
+    --sector-bg-bottom: #b3c2d8;
+    --sector-accent: #1e3a5f;
     --sector-accent-2: #0284c7;
-    --sector-accent-soft: rgba(51, 65, 85, 0.12);
-    --sector-accent-border: rgba(51, 65, 85, 0.36);
-    --tile-top-a: rgba(255, 255, 255, 0.96);
-    --tile-top-b: rgba(226, 232, 240, 0.92);
-    --tile-top-border: rgba(51, 65, 85, 0.24);
+    --sector-accent-soft: rgba(30, 58, 95, 0.13);
+    --sector-accent-border: rgba(30, 58, 95, 0.38);
+    --sector-accent-glow: rgba(2, 132, 199, 0.24);
+    --tile-top-a: #f8fafd;
+    --tile-top-b: #e0e8f2;
+    --tile-top-border: rgba(30, 58, 95, 0.26);
+    --tile-edge: rgba(15, 23, 42, 0.24);
 }

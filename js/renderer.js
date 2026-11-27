@@ -129,15 +129,15 @@
                         <circle cx="32" cy="32" r="22" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 6" opacity="0.5"></circle>
                     </svg>
                     <svg class="source-turret-svg" viewBox="0 0 64 64" style="transform: rotate(${deg}deg);" aria-hidden="true">
-                        <!-- Sleek obsidian core ring -->
-                        <circle cx="32" cy="32" r="16" fill="#0b1224" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.4"></circle>
-                        <circle cx="32" cy="32" r="12" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.2"></circle>
+                        <!-- Sleek optical housing ring -->
+                        <circle class="source-housing" cx="32" cy="32" r="16" fill="#0b1224" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.4"></circle>
+                        <circle class="source-inner-ring" cx="32" cy="32" r="12" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.2"></circle>
                         <!-- Minimalist directional chevron aperture (no bulky barrel) -->
-                        <polyline points="46,25 54,32 46,39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
-                        <polyline points="47.5,27.5 52,32 47.5,36.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></polyline>
+                        <polyline class="source-chevron" points="46,25 54,32 46,39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                        <polyline class="source-chevron-hi" points="47.5,27.5 52,32 47.5,36.5" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></polyline>
                         <!-- Faceted luminous crystal core -->
-                        <polygon points="32,22 42,32 32,42 22,32" fill="currentColor" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></polygon>
-                        <polygon points="32,25 39,32 32,39 25,32" fill="#ffffff" fill-opacity="0.92"></polygon>
+                        <polygon class="source-gem" points="32,22 42,32 32,42 22,32" fill="currentColor" fill-opacity="0.88" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"></polygon>
+                        <polygon class="source-gem-hi" points="32,25 39,32 32,39 25,32" fill="#ffffff" fill-opacity="0.92"></polygon>
                     </svg>
                 `;
                 el.appendChild(emitter);
@@ -172,8 +172,8 @@
                         </g>
                         <!-- Subtle rotating resonance ring -->
                         <circle class="target-ring" cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.55"></circle>
-                        <!-- Recessed obsidian socket -->
-                        <polygon points="32,14 50,32 32,50 14,32" fill="#070c1a" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"></polygon>
+                        <!-- Recessed optical socket -->
+                        <polygon class="target-socket" points="32,14 50,32 32,50 14,32" fill="#070c1a" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"></polygon>
                         <!-- 3D Faceted Cut Crystal (4 shaded planes for true depth) -->
                         <g class="target-crystal">
                             <polygon points="32,16 48,32 32,32" fill="currentColor" fill-opacity="0.32"></polygon>
@@ -273,15 +273,15 @@
                             <polygon points="32,56 29,49 35,49"></polygon>
                             <polygon points="8,32 15,29 15,35"></polygon>
                         </g>
-                        <!-- 3D Faceted Dark Crimson Octagon Core -->
+                        <!-- 3D Faceted Containment Octagon Core -->
                         <g class="hazard-core-group">
-                            <polygon points="24,16 40,16 48,24 48,40 40,48 24,48 16,40 16,24" fill="#1a060e" stroke="#f43f5e" stroke-width="2"></polygon>
-                            <polygon points="24,16 40,16 32,32" fill="#f43f5e" fill-opacity="0.34"></polygon>
-                            <polygon points="16,24 24,16 32,32 16,40" fill="#fb7185" fill-opacity="0.2"></polygon>
-                            <polygon points="48,24 48,40 40,48 32,32" fill="#881337" fill-opacity="0.5"></polygon>
+                            <polygon class="hazard-oct" points="24,16 40,16 48,24 48,40 40,48 24,48 16,40 16,24" fill="#1a060e" stroke="#f43f5e" stroke-width="2"></polygon>
+                            <polygon class="hazard-facet-a" points="24,16 40,16 32,32" fill="#f43f5e" fill-opacity="0.34"></polygon>
+                            <polygon class="hazard-facet-b" points="16,24 24,16 32,32 16,40" fill="#fb7185" fill-opacity="0.2"></polygon>
+                            <polygon class="hazard-facet-c" points="48,24 48,40 40,48 32,32" fill="#881337" fill-opacity="0.5"></polygon>
                             <!-- Sharp X danger emblem (diagonal in local space -> crisp X in isometric) -->
-                            <line x1="25" y1="25" x2="39" y2="39" stroke="#fda4af" stroke-width="2.4" stroke-linecap="round"></line>
-                            <line x1="39" y1="25" x2="25" y2="39" stroke="#fda4af" stroke-width="2.4" stroke-linecap="round"></line>
+                            <line class="hazard-cross" x1="25" y1="25" x2="39" y2="39" stroke="#fda4af" stroke-width="2.4" stroke-linecap="round"></line>
+                            <line class="hazard-cross" x1="39" y1="25" x2="25" y2="39" stroke="#fda4af" stroke-width="2.4" stroke-linecap="round"></line>
                             <circle class="hazard-pip" cx="32" cy="32" r="3" fill="#ff2e55"></circle>
                         </g>
                     </svg>

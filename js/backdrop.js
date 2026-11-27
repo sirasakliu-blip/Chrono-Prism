@@ -301,10 +301,15 @@
                 p.x = -6;
             }
 
-            const alpha = (0.12 + 0.22 * (0.5 + 0.5 * Math.sin(p.phase))).toFixed(2);
-            const rgb = isShadow
-                ? (p.alt ? [196, 181, 253] : pal.moteA)
-                : (p.alt ? pal.moteA : pal.moteB);
+            const alpha = (isDayTheme
+                ? 0.22 + 0.26 * (0.5 + 0.5 * Math.sin(p.phase))
+                : 0.12 + 0.22 * (0.5 + 0.5 * Math.sin(p.phase))
+            ).toFixed(2);
+            const rgb = isDayTheme
+                ? (p.alt ? [255, 255, 255] : [Math.round(pal.moteA[0] * 0.55), Math.round(pal.moteA[1] * 0.55), Math.round(pal.moteA[2] * 0.65)])
+                : (isShadow
+                    ? (p.alt ? [196, 181, 253] : pal.moteA)
+                    : (p.alt ? pal.moteA : pal.moteB));
 
             ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
             ctx.fillRect(p.x, p.y, p.size, p.size);
@@ -395,12 +400,14 @@
                 const r = d.size * 0.52;
                 ctx.beginPath();
                 ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(244, 248, 255, ${(alpha * 0.88).toFixed(2)})`;
+                ctx.fillStyle = isDayTheme
+                    ? `rgba(${d.rgb[0]}, ${d.rgb[1]}, ${d.rgb[2]}, ${(alpha * 0.72).toFixed(2)})`
+                    : `rgba(244, 248, 255, ${(alpha * 0.88).toFixed(2)})`;
                 ctx.fill();
             } else {
                 const r = d.size * 1.65;
-                ctx.globalAlpha = alpha * 0.62;
-                ctx.drawImage(whiteDustSprite, d.x - r, d.y - r, r * 2, r * 2);
+                ctx.globalAlpha = alpha * (isDayTheme ? 0.45 : 0.62);
+                ctx.drawImage(isDayTheme ? getGlowSprite(d.hex) : whiteDustSprite, d.x - r, d.y - r, r * 2, r * 2);
                 ctx.globalAlpha = 1;
             }
         }
