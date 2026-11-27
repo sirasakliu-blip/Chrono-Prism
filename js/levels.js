@@ -499,8 +499,10 @@
             hint: 'วางกระจกพกพา 3 บานอ้อมกำแพงและแกนอันตรายสีแดงทั้ง 2 ชั้น!',
             top: [
                 { r: 0, c: 0, type: TILE.SOURCE, dir: 1, color: COLOR.CYAN },
+                { r: 0, c: 1, type: TILE.WALL },
                 { r: 0, c: 2, type: TILE.TARGET, color: COLOR.CYAN },
                 { r: 0, c: 3, type: TILE.WALL },
+                { r: 1, c: 2, type: TILE.PHASE_GATE, color: COLOR.CYAN },
                 { r: 1, c: 3, type: TILE.PORTAL },
                 { r: 1, c: 5, type: TILE.HAZARD },
                 { r: 2, c: 0, type: TILE.WALL },
