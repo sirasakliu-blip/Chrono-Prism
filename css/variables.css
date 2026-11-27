@@ -25,13 +25,13 @@
     --accent-emerald: #34d399;
     --accent-danger: #fb7185;
 
-    /* High-Luminance Board Spectrum Colors */
+    /* High-Luminance Board Spectrum Colors (distinct from Crimson Red Hazard) */
     --neon-cyan: #00f0ff;
-    --neon-magenta: #ff1e8a;
+    --neon-magenta: #e040fb;
     --neon-gold: #ffd000;
-    --neon-violet: #b44cff;
+    --neon-violet: #6366f1;
     --neon-emerald: #00ff88;
-    --neon-coral: #ff6b35;
+    --neon-coral: #fb923c;
     --neon-white: #ffffff;
     --neon-purple: #9d00ff;
 

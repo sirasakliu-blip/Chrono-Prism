@@ -37,12 +37,12 @@
 
     const COLOR_META = Object.freeze({
         [COLOR.ANY]:     { hex: '#00ff88', name: 'Any',     th: 'สีใดก็ได้' },
-        [COLOR.CYAN]:    { hex: '#00f3ff', name: 'Cyan',    th: 'ฟ้า (Cyan)' },
-        [COLOR.MAGENTA]: { hex: '#ff007f', name: 'Magenta', th: 'ชมพู (Magenta)' },
-        [COLOR.VIOLET]:  { hex: '#b44cff', name: 'Violet',  th: 'ม่วง (Cyan+Magenta)' },
-        [COLOR.GOLD]:    { hex: '#ffd700', name: 'Gold',    th: 'ทอง (Gold)' },
+        [COLOR.CYAN]:    { hex: '#00f0ff', name: 'Cyan',    th: 'ฟ้า (Cyan)' },
+        [COLOR.MAGENTA]: { hex: '#e040fb', name: 'Orchid',  th: 'ม่วงชมพู (Orchid)' },
+        [COLOR.VIOLET]:  { hex: '#6366f1', name: 'Indigo',  th: 'คราม (Cyan+Orchid)' },
+        [COLOR.GOLD]:    { hex: '#ffd000', name: 'Gold',    th: 'ทอง (Gold)' },
         [COLOR.EMERALD]: { hex: '#00ff88', name: 'Emerald', th: 'มรกต (Cyan+Gold)' },
-        [COLOR.CORAL]:   { hex: '#ff6b35', name: 'Coral',   th: 'ส้ม (Magenta+Gold)' },
+        [COLOR.CORAL]:   { hex: '#fb923c', name: 'Amber',   th: 'ส้ม (Orchid+Gold)' },
         [COLOR.WHITE]:   { hex: '#ffffff', name: 'Prism',   th: 'ขาว (ครบ 3 สี)' }
     });
 
