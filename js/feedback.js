@@ -28,6 +28,8 @@
     let selectedRating = 0;
     let hoverRating = 0;
     let isSubmitting = false;
+    let isRequiredMode = false;
+    let onSubmittedCallback = null;
     let toastTimer = null;
 
     function showToast(message) {
@@ -69,18 +71,44 @@
         if (errEl) errEl.classList.add('hidden');
     }
 
-    function openModal() {
+    function openModal(options) {
         const modal = document.getElementById('feedback-modal');
         if (!modal) return;
+        const opts = options || {};
+        isRequiredMode = Boolean(opts.required);
+        onSubmittedCallback = typeof opts.onSubmitted === 'function' ? opts.onSubmitted : null;
+
+        const closeBtn = document.getElementById('btn-close-feedback');
+        const kicker = modal.querySelector('.modal-kicker');
+        const title = modal.querySelector('.modal-title');
+
+        if (isRequiredMode) {
+            if (closeBtn) closeBtn.classList.add('hidden');
+            if (kicker) kicker.textContent = 'ALL 24 SECTORS CLEARED';
+            if (title) title.textContent = 'ยินดีด้วย! กรุณาส่งฟีดแบ็กก่อนจบเกม';
+        } else {
+            if (closeBtn) closeBtn.classList.remove('hidden');
+            if (kicker) kicker.textContent = 'TELEMETRY REPORT';
+            if (title) title.textContent = 'ส่งความคิดเห็นผู้เล่น';
+        }
+
         document.getElementById('fb-error').classList.add('hidden');
         modal.classList.remove('hidden');
         if (CP.Backdrop && CP.Backdrop.setPaused) CP.Backdrop.setPaused(true);
     }
 
-    function closeModal() {
+    function closeModal(force) {
+        if (isRequiredMode && !force) return;
+        isRequiredMode = false;
+        const closeBtn = document.getElementById('btn-close-feedback');
+        if (closeBtn) closeBtn.classList.remove('hidden');
         const modal = document.getElementById('feedback-modal');
         if (modal) modal.classList.add('hidden');
         if (CP.Backdrop && CP.Backdrop.setPaused) CP.Backdrop.setPaused(false);
+    }
+
+    function isRequired() {
+        return isRequiredMode;
     }
 
     async function handleSubmit(e) {
@@ -129,9 +157,12 @@
                 CP.Audio.playCrystalNote(selectedRating);
             }
 
+            const cb = onSubmittedCallback;
+            onSubmittedCallback = null;
             resetForm();
-            closeModal();
+            closeModal(true);
             showToast('ส่งความคิดเห็นเรียบร้อยแล้ว ขอบคุณครับ');
+            if (cb) cb();
         } catch (_) {
             errEl.textContent = 'ส่งข้อมูลไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง';
             errEl.classList.remove('hidden');
@@ -167,11 +198,11 @@
 
         ['btn-feedback', 'btn-win-feedback'].forEach((id) => {
             const btn = document.getElementById(id);
-            if (btn) btn.addEventListener('click', openModal);
+            if (btn) btn.addEventListener('click', () => openModal({ required: false }));
         });
 
         const closeBtn = document.getElementById('btn-close-feedback');
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (closeBtn) closeBtn.addEventListener('click', () => closeModal(false));
 
         const form = document.getElementById('feedback-form');
         if (form) form.addEventListener('submit', handleSubmit);
@@ -179,6 +210,6 @@
         renderStars();
     }
 
-    CP.Feedback = { openModal, closeModal };
+    CP.Feedback = { openModal, closeModal, isRequired };
     window.addEventListener('DOMContentLoaded', init);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -132,7 +132,17 @@
             }
 
             clearTimeout(winTimer);
-            winTimer = setTimeout(() => showWinModal(level, stars), 560);
+            const isFinalLevel = currentLevelIdx === CP.LEVELS.length - 1;
+            if (isFinalLevel && CP.Feedback && CP.Feedback.openModal) {
+                winTimer = setTimeout(() => {
+                    CP.Feedback.openModal({
+                        required: true,
+                        onSubmitted: () => showWinModal(level, stars)
+                    });
+                }, 620);
+            } else {
+                winTimer = setTimeout(() => showWinModal(level, stars), 560);
+            }
         }
     }
 
@@ -472,7 +482,10 @@
             if (e.code === 'Escape') {
                 closeRulesModal();
                 document.getElementById('levels-modal').classList.add('hidden');
-                document.getElementById('feedback-modal').classList.add('hidden');
+                if (!CP.Feedback || !CP.Feedback.isRequired || !CP.Feedback.isRequired()) {
+                    document.getElementById('feedback-modal').classList.add('hidden');
+                }
+                syncBackdropPause();
                 return;
             }
             const tag = e.target && e.target.tagName;
