@@ -56,12 +56,14 @@
     transform: translate3d(var(--layer-shift, 36px), calc(var(--layer-shift, 36px) * -1), 0);
     opacity: 0.12;
     pointer-events: none;
+    z-index: 1;
 }
 
 .board-wrapper.view-bottom .layer-bottom {
     transform: translate3d(0, 0, 0);
     opacity: 1;
     pointer-events: auto;
+    z-index: 3;
 }
 
 /* Base Cell — Flat 2D compositing inside layer plane, crisp single-shadow bevel */
@@ -540,11 +542,17 @@
    ========================================================================== */
 
 body[data-theme="day"] .layer-bottom {
-    opacity: 0.34;
+    opacity: 0.24;
+}
+
+body[data-theme="day"] .board-wrapper.view-bottom .layer-bottom {
+    opacity: 1;
+    z-index: 3;
 }
 
 body[data-theme="day"] .board-wrapper.view-bottom .layer-top {
-    opacity: 0.24;
+    opacity: 0.16;
+    z-index: 1;
 }
 
 body[data-theme="day"] .cell {

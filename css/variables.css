@@ -208,11 +208,11 @@ body[data-theme="day"] {
     --text-secondary: #475569;
     --text-muted: #7b8ba3;
 
-    /* Shadow Layer Day Defaults */
-    --tile-shadow-a: rgba(218, 212, 242, 0.94);
-    --tile-shadow-b: rgba(196, 187, 230, 0.94);
-    --tile-shadow-border: rgba(109, 40, 217, 0.3);
-    --tile-shadow-edge: rgba(76, 29, 149, 0.24);
+    /* Shadow Layer Day Defaults — Solid, Crisp Lavender-Slate Ceramic */
+    --tile-shadow-a: #f0ebfe;
+    --tile-shadow-b: #d8ccf5;
+    --tile-shadow-border: rgba(109, 40, 217, 0.34);
+    --tile-shadow-edge: rgba(76, 29, 149, 0.28);
 }
 
 /* Sector I: Morning Azure & Alabaster */
